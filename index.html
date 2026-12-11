@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Actividad 3 de Marlon Acuña: prototipo web sobre Interacción Humano-Computador con HTML y CSS.">
+  <title>Actividad 3 Acuña | Interacción Humano-Computador</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado con barra de navegación -->
+  <header class="encabezado">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="marca" href="#inicio">
+        <img class="logo-utm" src="images/logo-utm.png" onerror="this.onerror=null;this.src='images/logo.svg'" alt="Logo de la Universidad Técnica de Manabí" height="44">
+        <span>UTM · IHC · Actividad 3</span>
+      </a>
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#fundamentos">Fundamentos</a></li>
+        <li><a href="#principios">Principios</a></li>
+        <li><a href="#evaluacion">Evaluación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="inicio">
+    <div class="portada">
+      <img src="images/banner.svg" alt="Ilustración de una persona interactuando con una pantalla" width="1200" height="260">
+      <div class="portada-texto">
+        <p class="autor">Marlon Acuña</p>
+        <h1>Interacción Humano-Computador</h1>
+        <p>Conceptos, principios y tendencias para diseñar interfaces fáciles de usar.</p>
+      </div>
+    </div>
+
+    <div class="ciclo">
+      <h2>Ciclo del diseño centrado en el usuario</h2>
+      <img src="images/ciclo.svg" alt="Ciclo del diseño centrado en el usuario: investigar, diseñar, prototipar y evaluar" width="1100" height="200">
+    </div>
+
+    <div class="columnas">
+
+      <!-- Columna 1 -->
+      <section class="columna" id="fundamentos" aria-labelledby="titulo-fundamentos">
+        <h2 id="titulo-fundamentos">Fundamentos</h2>
+
+        <article>
+          <img src="images/ihc.svg" alt="Ilustración de ¿Qué es la Interacción Humano-Computador?" width="640" height="200">
+          <h3>¿Qué es la Interacción Humano-Computador?</h3>
+          <p>Es la disciplina que estudia cómo las personas usan los sistemas informáticos y cómo diseñar interfaces que sean eficaces, eficientes y agradables de usar.</p>
+          <a href="#fundamentos">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/historia.svg" alt="Ilustración de Breve historia de la IHC" width="640" height="200">
+          <h3>Breve historia de la IHC</h3>
+          <p>Pasó de las tarjetas perforadas y la línea de comandos a las interfaces gráficas con ventanas, ratón y, hoy, a las pantallas táctiles y la voz.</p>
+          <a href="#fundamentos">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/usabilidad.svg" alt="Ilustración de Usabilidad" width="640" height="200">
+          <h3>Usabilidad</h3>
+          <p>Mide qué tan fácil, rápido y satisfactorio resulta lograr una tarea con un sistema. Un producto usable se aprende pronto y evita errores.</p>
+          <a href="#fundamentos">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/ux.svg" alt="Ilustración de Experiencia de usuario (UX)" width="640" height="200">
+          <h3>Experiencia de usuario (UX)</h3>
+          <p>Abarca todo lo que la persona siente y percibe antes, durante y después de usar un producto, no solo la pantalla, sino también la utilidad y la emoción.</p>
+          <a href="#fundamentos">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/ui.svg" alt="Ilustración de Interfaz de usuario (UI)" width="640" height="200">
+          <h3>Interfaz de usuario (UI)</h3>
+          <p>Es la parte visible con la que se interactúa: botones, menús, colores, iconos y tipografía. Una buena UI guía al usuario sin que tenga que pensar.</p>
+          <a href="#fundamentos">Leer más</a>
+        </article>
+      </section>
+
+      <!-- Columna 2 -->
+      <section class="columna" id="principios" aria-labelledby="titulo-principios">
+        <h2 id="titulo-principios">Principios y diseño</h2>
+
+        <article>
+          <img src="images/heuristicas.svg" alt="Ilustración de Las 10 heurísticas de Nielsen" width="640" height="200">
+          <h3>Las 10 heurísticas de Nielsen</h3>
+          <p>Reglas generales para evaluar interfaces, como visibilidad del estado del sistema, prevención de errores, consistencia y ayuda para reconocer y corregir fallos.</p>
+          <a href="#principios">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/norman.svg" alt="Ilustración de Principios de Don Norman" width="640" height="200">
+          <h3>Principios de Don Norman</h3>
+          <p>Propone ideas como affordances, visibilidad, retroalimentación, mapeo y restricciones, para que los objetos y las pantallas se entiendan a simple vista.</p>
+          <a href="#principios">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/accesibilidad.svg" alt="Ilustración de Accesibilidad" width="640" height="200">
+          <h3>Accesibilidad</h3>
+          <p>Diseñar para todas las personas, incluidas las que tienen discapacidades visuales, auditivas, motoras o cognitivas, con buen contraste, texto alternativo y uso de teclado.</p>
+          <a href="#principios">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/dcu.svg" alt="Ilustración de Diseño centrado en el usuario" width="640" height="200">
+          <h3>Diseño centrado en el usuario</h3>
+          <p>Pone a las personas en el centro del proceso: se investiga quién usará el sistema, se diseña, se prueba con ellas y se mejora en ciclos repetidos.</p>
+          <a href="#principios">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/prototipo.svg" alt="Ilustración de Prototipado" width="640" height="200">
+          <h3>Prototipado</h3>
+          <p>Consiste en crear versiones tempranas del diseño, desde bocetos en papel hasta maquetas en HTML y CSS, para probar ideas antes de programar todo el sistema.</p>
+          <a href="#principios">Leer más</a>
+        </article>
+      </section>
+
+      <!-- Columna 3 -->
+      <section class="columna" id="evaluacion" aria-labelledby="titulo-evaluacion">
+        <h2 id="titulo-evaluacion">Evaluación y tendencias</h2>
+
+        <article>
+          <img src="images/pruebas.svg" alt="Ilustración de Pruebas de usabilidad" width="640" height="200">
+          <h3>Pruebas de usabilidad</h3>
+          <p>Se observa a usuarios reales realizando tareas con el producto para detectar dónde se confunden, cuánto tardan y qué cambios mejorarían la experiencia.</p>
+          <a href="#evaluacion">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/movil.svg" alt="Ilustración de Interfaces móviles y táctiles" width="640" height="200">
+          <h3>Interfaces móviles y táctiles</h3>
+          <p>Exigen botones grandes, gestos simples y diseños adaptables, porque se usan con el dedo, en pantallas pequeñas y en situaciones muy variadas.</p>
+          <a href="#evaluacion">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/voz.svg" alt="Ilustración de Interfaces de voz" width="640" height="200">
+          <h3>Interfaces de voz</h3>
+          <p>Los asistentes de voz permiten interactuar hablando. Funcionan bien con tareas simples y manos libres, pero deben entender distintos acentos y contextos.</p>
+          <a href="#evaluacion">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/vr.svg" alt="Ilustración de Realidad virtual y aumentada" width="640" height="200">
+          <h3>Realidad virtual y aumentada</h3>
+          <p>Crean entornos inmersivos o superponen información digital al mundo real, con nuevos retos de comodidad, orientación y control natural.</p>
+          <a href="#evaluacion">Leer más</a>
+        </article>
+
+        <article>
+          <img src="images/ia.svg" alt="Ilustración de Inteligencia artificial y el futuro" width="640" height="200">
+          <h3>Inteligencia artificial y el futuro</h3>
+          <p>Los sistemas que aprenden del usuario permiten interfaces más personalizadas y conversacionales, pero deben ser transparentes y mantener el control en manos de la persona.</p>
+          <a href="#evaluacion">Leer más</a>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie" id="contacto">
+    <img class="logo-pie" src="images/logo-utm.png" onerror="this.style.display='none'" alt="Logo de la Universidad Técnica de Manabí" height="56">
+    <p><strong>Actividad 3 Acuña</strong> · Interacción Humano-Computador</p>
+    <p>Universidad Técnica de Manabí · Facultad de Ciencias Informáticas · Tecnologías de la Información en Línea · UTM Online</p>
+    <p>&copy; 2026 Marlon Acuña · <a href="#inicio">Volver arriba</a></p>
+  </footer>
+
+</body>
+</html>

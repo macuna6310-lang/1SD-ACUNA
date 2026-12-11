@@ -1,0 +1,227 @@
+/* ==========================================================================
+   UI KIT - Sistema de Control de Rescate y Adopción de la UTM-Quito
+   Design System oficial (CSS3 puro) · Autor: Marlon Acuña
+   Índice: 1 Variables · 2 Base · 3 Layout · 4 Botones · 5 Formularios
+           6 Tarjetas · 7 Badges · 8 Alertas · 9 Accesibilidad · 10 Responsive
+   ========================================================================== */
+
+/* 1. VARIABLES: cambiar un valor aquí lo cambia en todo el sistema */
+:root {
+  /* Paleta corporativa */
+  --color-primario: #1f6f5c;
+  --color-primario-hover: #17574a;
+  --color-secundario: #f2a541;
+  --color-exito: #2e7d32;
+  --color-exito-claro: #e6f4ea;
+  --color-error: #c62828;
+  --color-error-hover: #a31f1f;
+  --color-error-claro: #fdecea;
+  --color-advertencia: #b26a00;
+  --color-advertencia-claro: #fff4e0;
+  --color-info: #1565c0;
+  --color-info-claro: #e8f0fe;
+
+  /* Neutros */
+  --color-texto: #1e2a28;
+  --color-texto-suave: #5b6b68;
+  --color-fondo: #f6f8f7;
+  --color-superficie: #ffffff;
+  --color-borde: #cfd8d6;
+
+  /* Tipografía, espacios, bordes y sombras */
+  --fuente-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-6: 1.5rem;
+  --radio-md: 8px;
+  --radio-lg: 14px;
+  --radio-pill: 999px;
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --sombra-foco: 0 0 0 3px rgba(31, 111, 92, 0.35);
+}
+
+/* 2. BASE: border-box hace que padding y borde cuenten dentro del ancho */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1, h2, h3 { margin: 0 0 var(--espacio-4); line-height: 1.25; }
+h2 { color: var(--color-primario); }
+
+/* 3. LAYOUT */
+.contenedor { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 var(--espacio-4); }
+
+/* Grilla que se acomoda sola según el ancho disponible */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--espacio-6);
+}
+
+.fila { display: flex; flex-wrap: wrap; gap: var(--espacio-3); align-items: center; }
+
+.seccion {
+  background: var(--color-superficie);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-6);
+  margin-bottom: var(--espacio-6);
+  box-shadow: var(--sombra-sm);
+}
+
+/* 4. BOTONES: .btn es la base; los modificadores solo cambian el color */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espacio-3) var(--espacio-6);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radio-md);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover { transform: translateY(-1px); box-shadow: var(--sombra-md); }
+.btn:focus-visible { outline: none; box-shadow: var(--sombra-foco); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn--primario { background-color: var(--color-primario); color: #fff; }
+.btn--primario:hover { background-color: var(--color-primario-hover); }
+
+.btn--secundario { background-color: transparent; color: var(--color-primario); border-color: var(--color-primario); }
+.btn--secundario:hover { background-color: var(--color-primario); color: #fff; }
+
+.btn--peligro { background-color: var(--color-error); color: #fff; }
+.btn--peligro:hover { background-color: var(--color-error-hover); }
+.btn--peligro:focus-visible { box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.35); }
+
+.btn--pequeno { padding: var(--espacio-1) var(--espacio-3); font-size: 0.875rem; }
+
+/* 5. FORMULARIOS */
+.campo { display: flex; flex-direction: column; gap: var(--espacio-1); margin-bottom: var(--espacio-4); }
+.campo__etiqueta { font-weight: 600; font-size: 0.875rem; }
+
+.campo__control {
+  width: 100%;
+  padding: var(--espacio-3) var(--espacio-4);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo__control:hover { border-color: var(--color-texto-suave); }
+
+/* Sombreado al hacer clic */
+.campo__control:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: var(--sombra-foco);
+}
+
+/* Selector de atributo: estado de error */
+.campo__control[aria-invalid="true"] { border-color: var(--color-error); }
+.campo__ayuda { font-size: 0.75rem; color: var(--color-texto-suave); }
+.campo__ayuda--error { color: var(--color-error); }
+
+/* 6. TARJETAS */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-superficie);
+  border-top: 5px solid var(--color-primario);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-md);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15); }
+.tarjeta__cuerpo { padding: var(--espacio-4) var(--espacio-6); flex: 1; }
+.tarjeta__titulo { margin: 0 0 var(--espacio-2); font-size: 1.25rem; }
+.tarjeta__dato { margin: 0 0 var(--espacio-1); font-size: 0.875rem; color: var(--color-texto-suave); }
+
+/* Selector de hijo directo */
+.tarjeta__cuerpo > p:last-child { margin-bottom: 0; }
+
+.tarjeta__pie {
+  display: flex;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4) var(--espacio-6);
+  border-top: 1px solid var(--color-borde);
+}
+
+/* 7. BADGES */
+.badge {
+  display: inline-block;
+  padding: var(--espacio-1) var(--espacio-3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: var(--radio-pill);
+  border: 1px solid currentColor;
+}
+
+/* Urgencia */
+.badge--alta  { color: var(--color-error);       background: var(--color-error-claro); }
+.badge--media { color: var(--color-advertencia); background: var(--color-advertencia-claro); }
+.badge--baja  { color: var(--color-exito);       background: var(--color-exito-claro); }
+
+/* Estado del caso */
+.badge--rescatado   { color: var(--color-info);        background: var(--color-info-claro); }
+.badge--tratamiento { color: var(--color-advertencia); background: var(--color-advertencia-claro); }
+.badge--adopcion    { color: var(--color-primario);    background: #e3f1ed; }
+
+/* Pseudo-elemento: punto antes del texto de urgencia alta */
+.badge--alta::before { content: "● "; }
+
+/* Muestras de la paleta (para la sección 1 de la demo) */
+.muestra { color: #fff; border-color: transparent; }
+.muestra--primario { background: var(--color-primario); }
+.muestra--secundario { background: var(--color-secundario); color: var(--color-texto); }
+.muestra--exito { background: var(--color-exito); }
+.muestra--error { background: var(--color-error); }
+.muestra--advertencia { background: var(--color-advertencia); }
+
+/* 8. ALERTAS */
+.alerta {
+  padding: var(--espacio-4);
+  margin-bottom: var(--espacio-4);
+  border-left: 5px solid;
+  border-radius: 4px;
+}
+.alerta--exito       { border-color: var(--color-exito);       background: var(--color-exito-claro); }
+.alerta--advertencia { border-color: var(--color-advertencia); background: var(--color-advertencia-claro); }
+.alerta--error       { border-color: var(--color-error);       background: var(--color-error-claro); }
+
+/* 9. ACCESIBILIDAD: respeta a quienes prefieren menos animación */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* 10. RESPONSIVE */
+@media (max-width: 768px) {
+  .seccion { padding: var(--espacio-4); }
+  .fila--botones .btn { width: 100%; }
+  .tarjeta__pie { flex-direction: column; }
+}
